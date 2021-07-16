@@ -4,27 +4,27 @@
 ## WordPress Queries
 
 ```php
-$args = [
-'posts_per_page'         => $number,
-'post_type'              => $post_type,
-'no_found_rows'          => true,
-'update_post_meta_cache' => false,
-'update_post_term_cache' => false,
-'category__in' => [1, 2, 3],
-'fields'     => 'ids',
-'meta_key'   => 'featured',
-'meta_value' => 'yes',
-'meta_query' => [
-'relation' => 'OR',
-[
-'compare'  => 'NOT EXISTS',
-'meta_key' => 'featured',
-],
-[
-'meta_key'   => 'featured',
-'meta_value' => 'no',
-],
-],
+$args     = [
+	'posts_per_page'         => $number,
+	'post_type'              => $post_type,
+	'no_found_rows'          => true,
+	'update_post_meta_cache' => false,
+	'update_post_term_cache' => false,
+	'category__in'           => [ 1, 2, 3 ],
+	'fields'                 => 'ids',
+	'meta_key'               => 'featured',
+	'meta_value'             => 'yes',
+	'meta_query'             => [
+		'relation' => 'OR',
+		[
+			'compare'  => 'NOT EXISTS',
+			'meta_key' => 'featured',
+		],
+		[
+			'meta_key'   => 'featured',
+			'meta_value' => 'no',
+		],
+	],
 ];
 $my_query = new \WP_Query( $args );
 ```
