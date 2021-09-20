@@ -1,4 +1,4 @@
-** Find blocks styles
+## Find blocks styles
 ```	// find blocks styles
 	wp.blocks.getBlockTypes().forEach((block) => {
 		if (_.isArray(block['styles'])) {
